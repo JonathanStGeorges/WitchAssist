@@ -1,23 +1,23 @@
 # Pass 1 — GUI, scaling, clipping, and visual acceptance
 
-- Date/time: 2026-08-28T11:49:47Z
-- Git commit SHA: unborn branch (no intake source existed)
-- Mod version: 0.1.0-development
-- Minecraft: 1.21.1 (declared, not launched)
-- Fabric Loader: 0.19.3 (declared, not launched)
-- Fabric API: 0.116.15+1.21.1 (declared, not launched)
+- Date/time: 2026-08-28T13:03:09Z
+- Git commit SHA: `ed1fa98c549f9929ac108c6c0c11421ef6e2af8c`
+- Mod version: 0.1.0
+- Minecraft: 1.21.1
+- Fabric Loader: 0.19.3
+- Fabric API: 0.116.15+1.21.1
 - Java: Microsoft OpenJDK 21.0.10 available
 - Operating system: macOS Darwin 25.5.0 arm64
 - Full-modpack manifest hash: unavailable
-- Commands executed: canonical/indexed profile search (exit 0, zero matches); application search (exit 0, Minecraft launcher only)
-- Automated test count: 0 at ledger creation
+- Commands executed: `./gradlew clean test build --no-daemon` (exit 0); `./gradlew runClient -PwitchassistUiSmoke --no-daemon` (client initialized and screenshot captured, then controlled interrupt exit 130)
+- Automated test count: 76 passed, 0 failed
 - Failure count: 1 external live-test blocker
-- Screenshot paths: none; no current-commit client render exists
-- Relevant log/evidence: `.omx/context/witchassist-final-completion-20260828T114947Z.md`
+- Screenshot paths: `docs/testing/evidence/pass-1/minimal-client-clickgui.png`
+- Relevant log/evidence: `docs/testing/evidence/pass-4/minimal-client-latest.log`
 
 ## Exact failure
 
-The requested installed Modrinth profile and disposable copy do not exist on this host, so no truthful Minecraft UI screenshot matrix, overlay coexistence run, fullscreen/windowed run, or player-form render can be captured yet.
+The minimal Auto-scale client scenario is green, including an inspected live screenshot and uniform compact-header pixel bands. The complete pairwise live screenshot matrix, overlay coexistence, fullscreen/windowed, and player-form runs cannot be completed because the exact Witchy profile and its disposable copy do not exist on this host.
 
 ## Reproduction
 
@@ -29,7 +29,7 @@ The requested installed Modrinth profile and disposable copy do not exist on thi
 
 - Geometry implementation/test surface: `src/main/java/dev/witchassist/gui/` and `src/test/java/dev/witchassist/gui/`.
 - CI harness: `.github/workflows/headless-ui.yml`.
-- Mitigation in progress: deterministic pairwise/boundary geometry tests and Xvfb UI-harness workflow.
+- Completed mitigation: deterministic pairwise/boundary geometry tests, compact-layout regression coverage, opt-in production-screen smoke harness, and inspected live minimal screenshot.
 - Why unresolved: headless geometry cannot substitute for the required real Minecraft/profile screenshot evidence.
 
 Final result: BLOCKED

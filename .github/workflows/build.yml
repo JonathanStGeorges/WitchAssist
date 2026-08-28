@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [main, witchassist/final-completion]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Java 21 / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+      - name: Make wrapper executable
+        if: runner.os != 'Windows'
+        run: chmod +x gradlew
+      - name: Source integrity scan
+        run: python3 tools/source_scan.py
+      - name: Clean test and build
+        shell: bash
+        run: ./gradlew clean test build --no-daemon
+      - name: Upload JAR and test reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: witchassist-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            build/libs/*.jar
+            build/reports/tests/test/**
+            build/test-results/test/**
+            docs/testing/MODULE_MATRIX.csv
+            docs/testing/MODULE_MATRIX.md

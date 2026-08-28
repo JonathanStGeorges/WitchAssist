@@ -1,24 +1,23 @@
 # Pass 4 — compatibility, stability, performance, and soak
 
-- Date/time: 2026-08-28T11:49:47Z
-- Git commit SHA: unborn branch (no intake source existed)
-- Mod version: 0.1.0-development
-- Minecraft: 1.21.1 (declared, not launched)
-- Fabric Loader: 0.19.3 (declared, not launched)
-- Fabric API: 0.116.15+1.21.1 (declared, not launched)
+- Date/time: 2026-08-28T13:03:09Z
+- Git commit SHA: `ed1fa98c549f9929ac108c6c0c11421ef6e2af8c`
+- Mod version: 0.1.0
+- Minecraft: 1.21.1
+- Fabric Loader: 0.19.3
+- Fabric API: 0.116.15+1.21.1
 - Java: Microsoft OpenJDK 21.0.10 available
 - Operating system: macOS Darwin 25.5.0 arm64
 - Full-modpack manifest hash: unavailable
-- Commands executed: JDK/application/profile inventory (exit 0); initial source scan (failed on ignored-cache false positives), corrected source scan (exit 0)
-- Automated test count: 0 at ledger creation
-- Failure count: 2 incomplete gates
-- Screenshot paths: none
-- Relevant log/evidence: `.omx/context/witchassist-final-completion-20260828T114947Z.md`
+- Commands executed: `./gradlew clean test build --no-daemon` (exit 0); `python3 tools/source_scan.py` (exit 0); `./gradlew runClient` and UI-smoke launch (initialized, captured, then controlled interrupt)
+- Automated test count: 76 passed, 0 failed
+- Failure count: 1 external full-profile/performance/soak gate
+- Screenshot paths: `docs/testing/evidence/pass-4/minimal-client-title.png`, `docs/testing/evidence/pass-1/minimal-client-clickgui.png`
+- Relevant log/evidence: `docs/testing/evidence/pass-4/minimal-client-latest.log`
 
 ## Exact failures
 
-1. Clean compilation, unit/performance budgets, and minimal client launch have not completed on the integrated source.
-2. Full-profile compatibility, installed API/mixin/render checks, real FPS/memory metrics, and extended soak cannot run without the exact copied profile.
+Clean compilation, 76 automated tests, explicit work-budget tests, source scan, remapped JAR build, and minimal Fabric client/UI-smoke launch pass. Full-profile compatibility, installed API/mixin/render checks, real FPS/memory metrics, and extended soak cannot run without the exact copied profile.
 
 ## Reproduction
 
@@ -30,7 +29,7 @@
 - Dependency/bootstrap: `build.gradle`, `gradle.properties`, `src/main/resources/fabric.mod.json`.
 - Capability isolation: `src/main/java/dev/witchassist/integration/`.
 - Integrity scan: `tools/source_scan.py` now scans Git candidates rather than ignored caches.
-- Mitigation in progress: clean Java 21 build, bounded-work tests, capability probes, cross-platform CI, and strict release gate.
+- Completed mitigation: clean Java 21 build, bounded-work tests, capability probes, minimal live client log/screenshot, cross-platform CI, and strict release gate.
 - Why unresolved: compatibility/performance/soak claims are empirical properties of the absent exact profile and live client.
 
 Final result: BLOCKED
