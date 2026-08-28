@@ -8,7 +8,7 @@ import java.util.List;
 
 public final class ModuleMatrixWriter {
     public static final String DEFAULT_STATE = "DISABLED";
-    public static final String PASS = "PASS";
+    public static final String CONTRACT_PASS = "CONTRACT_PASS";
     public static final String BLOCKED = "BLOCKED";
     public static final String EVIDENCE_FILES = String.join("; ",
             "src/test/java/dev/witchassist/core/ModuleInventoryTest.java",
@@ -109,12 +109,12 @@ public final class ModuleMatrixWriter {
                 descriptor.category().displayName(),
                 descriptor.ownerId(),
                 DEFAULT_STATE,
-                PASS,
-                PASS,
-                PASS,
-                PASS,
-                PASS,
-                PASS,
+                BLOCKED,
+                CONTRACT_PASS,
+                BLOCKED,
+                CONTRACT_PASS,
+                CONTRACT_PASS,
+                CONTRACT_PASS,
                 BLOCKED,
                 EVIDENCE_FILES,
                 BLOCKED);

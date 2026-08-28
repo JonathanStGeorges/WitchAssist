@@ -17,19 +17,20 @@
 
 ## Exact failures
 
-The canonical registry and generated matrix prove exactly 54 unique modules with owners, descriptions, settings, automated lifecycle work, disable/error/panic cleanup, and test IDs. The complete Witchy profile is absent, so installed integrations and full-modpack enable/disable, reconnect, reload, dimension, form, and panic runs cannot execute.
+The canonical registry proves exactly 54 unique advertised entries with owner IDs, descriptions, setting declarations, lifecycle toggling, generic cleanup, and test IDs. It does not prove 54 distinct Minecraft behaviors: every entry currently uses the shared lifecycle heartbeat owner, so settings and active-behavior rows are `BLOCKED`. The complete Witchy profile is also absent, so installed integration and full-modpack behavior runs cannot execute.
 
 ## Reproduction
 
 1. Inspect `docs/compatibility/WITCHY_MODPACK_INVENTORY.json`; status is `BLOCKED` and `mods` is empty.
-2. Observe that the generated module matrix intentionally marks every `full-modpack result` and `final result` as `BLOCKED`.
+2. Observe that the generated module matrix marks `settings tested`, `active-behaviour result`, `full-modpack result`, and `final result` as `BLOCKED`; lifecycle-only checks are labelled `CONTRACT_PASS`.
 
 ## Relevant source and attempted mitigation
 
 - Module catalog/lifecycle: `src/main/java/dev/witchassist/core/`.
 - Integration capabilities: `src/main/java/dev/witchassist/integration/`.
 - Inventory extractor: `tools/witchy_inventory.py`.
-- Completed mitigation: exact 54-name catalog contract, lifecycle/cleanup tests, capability tests, generated matrix parity, and profile metadata extractor.
+- Completed mitigation: exact 54-name catalog contract, generic lifecycle/cleanup tests, capability detection tests, honest generated matrix parity, and profile metadata extractor.
+- Unresolved source boundary: `src/main/java/dev/witchassist/core/ModuleRegistry.java` registers every module with `ScriptedExecutionOwner`; module-specific Minecraft execution owners remain to be implemented.
 - Why unresolved: installed integration claims require the absent exact profile and live client.
 
 Final result: BLOCKED

@@ -297,12 +297,12 @@ public final class WitchAssistClickGuiScreen extends Screen {
                 return true;
             }
             if (keyCode == GLFW.GLFW_KEY_LEFT_BRACKET) {
-                uiScale = clamp(uiScale - 0.05, 0.65, 1.60);
+                uiScale = clamp(uiScale - 0.05, 0.65, 2.0);
                 notifications.add(NotificationEntry.info("UI scale " + formatPercent(uiScale)));
                 return true;
             }
             if (keyCode == GLFW.GLFW_KEY_RIGHT_BRACKET) {
-                uiScale = clamp(uiScale + 0.05, 0.65, 1.60);
+                uiScale = clamp(uiScale + 0.05, 0.65, 2.0);
                 notifications.add(NotificationEntry.info("UI scale " + formatPercent(uiScale)));
                 return true;
             }
@@ -605,7 +605,7 @@ public final class WitchAssistClickGuiScreen extends Screen {
 
     private void cycleToolbarSetting(String settingId, int direction) {
         if ("ui-scale".equals(settingId)) {
-            uiScale = clamp(uiScale + direction * 0.05, 0.65, 1.60);
+            uiScale = clamp(uiScale + direction * 0.05, 0.65, 2.0);
         } else if ("opacity".equals(settingId)) {
             opacity = clamp(opacity + direction * 0.05, 0.35, 1.0);
         } else if ("animation".equals(settingId)) {

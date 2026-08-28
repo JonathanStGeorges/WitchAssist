@@ -30,12 +30,12 @@ class ModuleMatrixWriterTest {
             assertEquals(descriptor.category().displayName(), row.category());
             assertEquals(descriptor.ownerId(), row.executionOwner());
             assertEquals(ModuleMatrixWriter.DEFAULT_STATE, row.defaultState());
-            assertEquals(ModuleMatrixWriter.PASS, row.settingsTested());
-            assertEquals(ModuleMatrixWriter.PASS, row.enableResult());
-            assertEquals(ModuleMatrixWriter.PASS, row.activeBehaviourResult());
-            assertEquals(ModuleMatrixWriter.PASS, row.disableResult());
-            assertEquals(ModuleMatrixWriter.PASS, row.cleanupResult());
-            assertEquals(ModuleMatrixWriter.PASS, row.errorPathResult());
+            assertEquals(ModuleMatrixWriter.BLOCKED, row.settingsTested());
+            assertEquals(ModuleMatrixWriter.CONTRACT_PASS, row.enableResult());
+            assertEquals(ModuleMatrixWriter.BLOCKED, row.activeBehaviourResult());
+            assertEquals(ModuleMatrixWriter.CONTRACT_PASS, row.disableResult());
+            assertEquals(ModuleMatrixWriter.CONTRACT_PASS, row.cleanupResult());
+            assertEquals(ModuleMatrixWriter.CONTRACT_PASS, row.errorPathResult());
             assertEquals(ModuleMatrixWriter.BLOCKED, row.fullModpackResult());
             assertEquals(ModuleMatrixWriter.EVIDENCE_FILES, row.evidenceFiles());
             assertEquals(ModuleMatrixWriter.BLOCKED, row.finalResult());

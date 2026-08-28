@@ -218,6 +218,14 @@ class ClickGuiGeometryTest {
     }
 
     @Test
+    void scaleCatalogsMatchTheAcceptanceMatrix() {
+        assertAll(
+                () -> assertEquals(List.of(0, 1, 2, 3, 4, 5, 6), GuiScaleCatalog.minecraftGuiScales()),
+                () -> assertEquals(List.of(0.65, 0.75, 0.85, 1.0, 1.15, 1.25, 1.5, 1.75, 2.0), GuiScaleCatalog.witchAssistScales()),
+                () -> assertFalse(GuiResolutionCatalog.requestedResolutions().contains(new Resolution(960, 540))));
+    }
+
+    @Test
     void compactViewportKeepsEveryCategoryHeaderAtADistinctPosition() {
         List<GuiPanelSpec> panels = new java.util.ArrayList<>();
         panels.add(toolbarPanel());

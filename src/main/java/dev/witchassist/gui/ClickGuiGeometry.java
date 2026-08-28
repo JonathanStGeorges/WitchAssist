@@ -846,7 +846,6 @@ final class GuiResolutionCatalog {
         return List.of(
                 new Resolution(640, 360),
                 new Resolution(854, 480),
-                new Resolution(960, 540),
                 new Resolution(1024, 576),
                 new Resolution(1280, 720),
                 new Resolution(1366, 768),
@@ -863,10 +862,10 @@ final class GuiScaleCatalog {
     }
 
     static List<Integer> minecraftGuiScales() {
-        return List.of(1, 2, 3, 4, 5, 6, 7);
+        return List.of(0, 1, 2, 3, 4, 5, 6);
     }
 
     static List<Double> witchAssistScales() {
-        return List.of(0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 3.0);
+        return List.of(0.65, 0.75, 0.85, 1.0, 1.15, 1.25, 1.5, 1.75, 2.0);
     }
 }

@@ -17,7 +17,7 @@
 
 ## Exact failures
 
-The deterministic automation domain, confirmation, cleanup, 23-step fixture, and exact 26-fault schema tests pass. The required resolved modded block/ingredient slots, Litematica placement, copied Witchy instance, disposable test world, and live 23-step execution environment are unavailable.
+The deterministic automation domain, confirmation, cleanup, 23-step fixture, and exact 26-fault schema tests pass. The live client adapter currently supplies inventory counts but no observed target set or server-confirmed checkpoint set, so it cannot drive pickup/build completion in a real world. The required resolved modded block/ingredient slots, Litematica placement, copied Witchy instance, and disposable test world are also unavailable.
 
 ## Reproduction
 
@@ -29,6 +29,7 @@ The deterministic automation domain, confirmation, cleanup, 23-step fixture, and
 - Automation engines/tests: `src/main/java/dev/witchassist/automation/` and matching test package.
 - Exact state/confirmation requirements: `.omx/plans/test-spec-witchassist-final-completion.md`.
 - Completed mitigation: deterministic confirmation-driven engines and fail-closed fault/fixture validation independent of Minecraft objects.
+- Unresolved source boundary: `src/main/java/dev/witchassist/WitchAssistClient.java` currently passes empty target/checkpoint sets to `WitchAssistRuntime`; real world/inventory confirmation projection remains to be implemented and tested.
 - Why unresolved: simulated domain evidence cannot establish real server-accepted inventory/world interactions.
 
 Final result: BLOCKED

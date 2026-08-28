@@ -1,5 +1,7 @@
 # WitchAssist
 
+> **Development baseline — not a completed release.** The repository currently proves deterministic contracts, lifecycle cleanup, planners, GUI geometry, and minimal Fabric startup. The 54 advertised modules do not yet have 54 distinct Minecraft execution implementations, and full Witchy-profile validation is blocked until the exact profile is available.
+
 WitchAssist is a client-only Fabric 1.21.1 mod for project-oriented gathering, crafting, processing, building, schematic verification, movement assistance, rendering, and HUD feedback in the Witchy Modpack.
 
 The project is designed around one safety rule: an attempted interaction is not progress. Inventory work is confirmed by observed inventory changes, and build work is confirmed by client world updates whose block state equals the expected schematic state.
