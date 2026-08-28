@@ -1,7 +1,7 @@
 # Pass 3 — complete end-to-end automation
 
-- Date/time: 2026-08-28T13:03:09Z
-- Git commit SHA: `ed1fa98c549f9929ac108c6c0c11421ef6e2af8c`
+- Date/time: 2026-08-28T13:14:31Z
+- Git commit SHA (source under test): `ec6426a3872fd33b09318c47ebb5be4ad0566aa1`
 - Mod version: 0.1.0
 - Minecraft: 1.21.1
 - Fabric Loader: 0.19.3
@@ -10,7 +10,7 @@
 - Operating system: macOS Darwin 25.5.0 arm64
 - Full-modpack manifest hash: unavailable
 - Commands executed: `./gradlew clean test build --no-daemon` (exit 0); deterministic 23-step fixture and exact 26-fault schema tests (included)
-- Automated test count: 76 passed, 0 failed
+- Automated test count: 77 passed, 0 failed
 - Failure count: 1 external live E2E gate
 - Screenshot paths: none
 - Relevant log/evidence: `docs/testing/fixtures/DETERMINISTIC_E2E_FIXTURE_SPEC.md`, `src/test/resources/fixtures/witchassist-e2e-fixture.properties`
