@@ -17,7 +17,7 @@
 
 ## Exact failures
 
-Clean compilation, 76 automated tests, explicit work-budget tests, source scan, remapped JAR build, and minimal Fabric client/UI-smoke launch pass. Full-profile compatibility, installed API/mixin/render checks, real FPS/memory metrics, and extended soak cannot run without the exact copied profile.
+Clean compilation, 77 automated tests, explicit work-budget tests, source scan, remapped JAR build, and minimal Fabric client/UI-smoke launch pass. Full-profile compatibility, installed API/mixin/render checks, real FPS/memory metrics, and extended soak cannot run without the exact copied profile.
 
 ## Reproduction
 

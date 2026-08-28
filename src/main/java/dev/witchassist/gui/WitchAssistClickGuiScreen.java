@@ -49,7 +49,6 @@ public final class WitchAssistClickGuiScreen extends Screen {
     private String bindCaptureModuleId = "";
     private boolean searchFocused;
     private boolean modalOpen;
-    private double scrollAccumulator;
 
     public WitchAssistClickGuiScreen(ModulePlatform modulePlatform) {
         this(new ModulePlatformSource(modulePlatform));
@@ -110,7 +109,7 @@ public final class WitchAssistClickGuiScreen extends Screen {
         if (profileId == null || profileId.isBlank() || !profiles.containsKey(profileId)) {
             return;
         }
-        saveProfile(activeProfileId);
+        saveCurrentState();
         applyProfile(profileId);
         notifications.add(NotificationEntry.info("Profile selected: " + profileId));
     }
@@ -263,7 +262,6 @@ public final class WitchAssistClickGuiScreen extends Screen {
         GuiPoint uiMouse = toUi(mouseX, mouseY);
         HitResult hit = hitTest(ensureSnapshot(), uiMouse);
         if (hit.kind == HitKind.PANEL_MODULE || hit.kind == HitKind.PANEL_BODY) {
-            scrollAccumulator += verticalAmount;
             adjustPanelScroll(hit.panelId, verticalAmount * 14.0);
             return true;
         }
@@ -679,7 +677,7 @@ public final class WitchAssistClickGuiScreen extends Screen {
         GuiLayoutRequest request = new GuiLayoutRequest(viewport, panelSpecs, savedLayout.withSearchQuery(searchQuery).withSelectedProfileId(activeProfileId), runtime, POLICY, DEFAULT_TEXT);
         GuiLayoutSnapshot snapshot = GuiLayoutEngine.layout(request);
         savedLayout = snapshot.effectiveLayout();
-        syncToolbarStateFromSavedLayout();
+        saveCurrentState();
         return snapshot;
     }
 
@@ -734,10 +732,6 @@ public final class WitchAssistClickGuiScreen extends Screen {
         modalOpen = false;
         expandedPanelIds.clear();
         expandedModuleIds.clear();
-    }
-
-    private void syncToolbarStateFromSavedLayout() {
-        saveCurrentState();
     }
 
     private GuiViewport viewport() {
@@ -947,47 +941,6 @@ public final class WitchAssistClickGuiScreen extends Screen {
             index++;
         }
         return List.copyOf(panels);
-    }
-
-    private void saveProfile(String profileId) {
-        ProfileState profile = profiles.get(profileId);
-        if (profile == null) {
-            return;
-        }
-        profile.layout = savedLayout;
-        profile.uiScale = uiScale;
-        profile.opacity = opacity;
-        profile.animation = animation;
-        profile.searchQuery = searchQuery;
-        profile.favoritesOnly = favoritesOnly;
-        profile.favourites = new LinkedHashSet<>(favourites);
-    }
-
-    private void moveProfileStateIntoLive(ProfileState profile) {
-        savedLayout = profile.layout.sanitise();
-        uiScale = profile.uiScale;
-        opacity = profile.opacity;
-        animation = profile.animation;
-        searchQuery = profile.searchQuery;
-        favoritesOnly = profile.favoritesOnly;
-        favourites.clear();
-        favourites.addAll(profile.favourites);
-    }
-
-    private void loadProfile(String profileId) {
-        ProfileState profile = profiles.get(profileId);
-        if (profile == null) {
-            return;
-        }
-        activeProfileId = profileId;
-        moveProfileStateIntoLive(profile);
-        focusedPanelId = "";
-        draggingPanelId = "";
-        bindCaptureModuleId = "";
-        searchFocused = false;
-        modalOpen = false;
-        expandedPanelIds.clear();
-        expandedModuleIds.clear();
     }
 
     private static final class ModulePlatformSource implements GuiModuleSource {
