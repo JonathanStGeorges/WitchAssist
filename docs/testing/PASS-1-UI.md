@@ -1,7 +1,7 @@
 # Pass 1 — GUI, scaling, clipping, and visual acceptance
 
-- Date/time: 2026-08-28T13:14:31Z
-- Git commit SHA (source under test): `ec6426a3872fd33b09318c47ebb5be4ad0566aa1`
+- Date/time: 2026-08-28T13:21:15Z
+- Git commit SHA (source under test): `b1fe5c072adac69aa39367b017677e913553ce40`
 - Mod version: 0.1.0
 - Minecraft: 1.21.1
 - Fabric Loader: 0.19.3
