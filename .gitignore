@@ -1,0 +1,14 @@
+.gradle/
+build/
+out/
+run/
+*.launch
+.idea/
+*.iml
+.vscode/
+*.class
+*.log
+hs_err_pid*
+.omx/logs/
+.omx/metrics.json
+.omx/state/

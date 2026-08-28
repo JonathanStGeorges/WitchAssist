@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-28T11:49:47Z",
+  "profile_name": "Witchy Modpack",
+  "status": "BLOCKED",
+  "reason": "Exact installed profile and .mrpack were not found after canonical and indexed local searches",
+  "manifest_sha256": null,
+  "mods": []
+}

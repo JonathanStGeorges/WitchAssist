@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "witchassist",
+  "version": "${version}",
+  "name": "WitchAssist",
+  "description": "Client-side project automation, building, navigation, rendering, and HUD assistant for Fabric 1.21.1.",
+  "authors": [
+    "jonathanst-georges"
+  ],
+  "contact": {
+    "source": "https://github.com/jonathanst-georges/WitchAssist"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.witchassist.WitchAssistClient"
+    ],
+    "modmenu": [
+      "dev.witchassist.modmenu.WitchAssistModMenu"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.11",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "litematica": "*",
+    "malilib": "*",
+    "baritone": "*",
+    "origins": "*",
+    "pehkui": "*",
+    "polymorph": "*",
+    "modmenu": ">=11.0.0"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "witchassist.source": "https://github.com/JonathanStGeorges/WitchAssist"
+      }
+    }
+  }
+}
