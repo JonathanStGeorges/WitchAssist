@@ -1,0 +1,14 @@
+package dev.witchassist.automation;
+
+public enum ProjectPhase {
+    IDLE,
+    ACQUIRE_RESOURCES,
+    PICKUP_CONFIRMATION,
+    PROCESS_RESOURCES,
+    CRAFT_INTERMEDIATES,
+    BUILD_STRUCTURE,
+    REPAIR_EQUIPMENT,
+    DEPOSIT_OUTPUT,
+    COMPLETE,
+    CANCELLED
+}
